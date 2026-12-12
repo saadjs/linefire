@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#f9f8f4">
+  <title>Linefire</title>
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="scripts/ink.js"></script>
+  <script defer src="scripts/posters.js"></script>
+  <script defer src="scripts/game.js"></script>
+  <script defer src="scripts/crossfire.js"></script>
+  <script defer src="scripts/rooftop.js"></script>
+  <script defer src="scripts/sound.js"></script>
+  <script defer src="scripts/app.js"></script>
+</head>
+<body>
+  <svg aria-hidden="true" class="symbols" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sound-on" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3zM16 8.4a5 5 0 0 1 0 7.2M18.8 5.5a9 9 0 0 1 0 13"/>
+    </symbol>
+    <symbol id="sound-off" viewBox="0 0 24 24">
+      <path d="M3 9h4l5-4v14l-5-4H3zM16 9.5l5 5M21 9.5l-5 5"/>
+    </symbol>
+    <symbol id="expand" viewBox="0 0 24 24">
+      <path d="M4 10V4h6m4 0h6v6m0 4v6h-6m-4 0H4v-6"/>
+    </symbol>
+    <symbol id="collapse" viewBox="0 0 24 24">
+      <path d="M10 4v6H4m16 0h-6V4m0 16v-6h6M4 14h6v6"/>
+    </symbol>
+    <symbol id="back" viewBox="0 0 24 24">
+      <path d="M4 12h16M4 12l7-7M4 12l7 7"/>
+    </symbol>
+    <symbol id="pause" viewBox="0 0 24 24">
+      <path stroke-width="3.5" d="M8 5v14M16 5v14"/>
+    </symbol>
+    <symbol id="play" viewBox="0 0 12 14">
+      <path fill="currentColor" stroke="none" d="M1 1l10 6-10 6z"/>
+    </symbol>
+    <symbol id="retry" viewBox="0 0 24 24">
+      <path d="M4 10a8.3 8.3 0 1 1 .5 6M4 4v6h6"/>
+    </symbol>
+  </svg>
+
+  <div class="utilities" role="group" aria-label="Game settings">
+    <button class="icon" id="sound" type="button" aria-label="Mute sound" title="Mute sound (M)">
+      <svg aria-hidden="true"><use href="#sound-on"/></svg>
+    </button>
+    <button class="icon" id="fullscreen" type="button" aria-label="Enter fullscreen" title="Enter fullscreen (F)">
+      <svg aria-hidden="true"><use href="#expand"/></svg>
+    </button>
+  </div>
+
+  <main id="menu">
+    <header class="masthead">
+      <h1>
+        <span class="sr">Linefire</span>
+        <svg class="wordmark" viewBox="0 0 589 114" aria-hidden="true">
+          <g transform="translate(77 3) skewX(-13)" fill="currentColor" fill-rule="evenodd">
+            <path d="M0 0h26v79h34v21H0zM65 0h26v100H65zM98 0h25l23 52V0h23v100h-24l-24-54v54H98z"/>
+            <path id="e" d="M176 0h61v21h-35v18h30v21h-30v19h35v21h-61z"/>
+            <path d="M243 0h61v21h-35v20h30v21h-30v38h-26zM309 0h26v100h-26z"/>
+            <path d="M342 0h56l13 13v38l-12 11 15 38h-28l-12-34h-6v34h-26zM368 21v25h12l5-5V26l-5-5z"/>
+            <use href="#e" x="243"/>
+          </g>
+          <g fill="#ec3024">
+            <path d="M15 38l50-5-2 8zM0 55l61-7-2 9zM29 70l28-6-2 8z"/>
+            <path d="M534 82h22.5l-5 21H529z"/>
+          </g>
+        </svg>
+      </h1>
+      <h2 class="eyebrow">Select mode</h2>
+    </header>
+
+    <section class="modes" aria-label="Game modes">
+      <button class="mode" type="button" data-mode="crossfire" aria-keyshortcuts="1">
+        <span class="art"><canvas aria-hidden="true"></canvas></span>
+        <span class="mode-title">Crossfire</span>
+        <span class="caption">Top-down survival</span>
+        <span class="action"><svg aria-hidden="true"><use href="#play"/></svg>Play</span>
+      </button>
+      <button class="mode" type="button" data-mode="rooftop" aria-keyshortcuts="2">
+        <span class="art"><canvas aria-hidden="true"></canvas></span>
+        <span class="mode-title">Rooftop</span>
+        <span class="caption">Side-scrolling shootout</span>
+        <span class="action"><svg aria-hidden="true"><use href="#play"/></svg>Play</span>
+      </button>
+    </section>
+
+    <footer class="quick"><kbd>1</kbd><kbd>2</kbd><span>Quick select</span></footer>
+  </main>
+
+  <section id="arena" aria-label="Play Linefire" hidden>
+    <canvas id="field" tabindex="-1" aria-describedby="controls"></canvas>
+    <span class="sr" id="health" role="meter" aria-label="Player health" aria-valuemin="0" aria-valuemax="3" aria-valuenow="3"></span>
+    <header class="hud">
+      <div class="hud-left">
+        <button class="icon" type="button" id="home" aria-label="Back to modes" title="Back to modes">
+          <svg aria-hidden="true"><use href="#back"/></svg>
+        </button>
+        <span id="mode-name"></span>
+      </div>
+      <div class="stats">
+        <div>Wave <b id="wave">01</b></div>
+        <div>Score <b id="score">00000</b></div>
+      </div>
+      <button class="icon" type="button" id="pause-button" title="Pause (Esc)" aria-label="Pause game">
+        <svg aria-hidden="true"><use href="#pause"/></svg>
+      </button>
+    </header>
+    <div id="hint" aria-live="polite"></div>
+    <div id="controls"></div>
+    <button id="ability" type="button" hidden></button>
+    <section id="overlay" aria-labelledby="result" hidden>
+      <div class="summary">
+        <div class="eyebrow" id="summary-mode"></div>
+        <h2 id="result"></h2>
+        <p id="final-score"></p>
+        <div class="actions">
+          <button class="action" type="button" id="resume"><svg aria-hidden="true"><use href="#play"/></svg>Resume</button>
+          <button class="action" type="button" id="restart"><svg aria-hidden="true"><use href="#retry"/></svg>Restart</button>
+        </div>
+        <button class="back-link" type="button" id="modes"><svg aria-hidden="true"><use href="#back"/></svg>All modes</button>
+      </div>
+    </section>
+  </section>
+  <noscript>This game needs JavaScript. Enable it to play Linefire.</noscript>
+</body>
+</html>
