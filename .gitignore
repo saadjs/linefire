@@ -3,3 +3,5 @@ node_modules/
 Linefire.html
 .env
 .env.*
+.cloudflare/
+dist/
