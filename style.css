@@ -31,7 +31,7 @@
   --face: Anton, Impact, "Arial Narrow", sans-serif;
   --space: clamp(16px, 2.5vw, 48px);
   --top: max(18px, 2.6vh, env(safe-area-inset-top));
-  --icon: 42px;
+  --icon: 44px;
   --gutter: 6px;
 }
 * { box-sizing: border-box }
@@ -262,7 +262,7 @@ kbd {
 .actions { display: flex; gap: 13px; justify-content: center }
 #restart svg { width: 17px; height: 17px; stroke-width: 2.4 }
 #resume:not([hidden]) + #restart { color: var(--ink); box-shadow: inset 0 0 0 1.5px; background-color: transparent }
-.back-link { margin-top: 18px; gap: 6px; display: inline-flex; align-items: center; padding: 10px; font-size: 14px }
+.back-link { min-height: 44px; margin-top: 18px; gap: 6px; display: inline-flex; align-items: center; padding: 10px; font-size: 14px }
 .back-link svg { width: 17px; height: 17px }
 
 @media (hover: hover) {
@@ -282,7 +282,7 @@ kbd {
   .quick { padding-top: 0 }
 }
 @media (max-height: 600px) and (orientation: landscape) {
-  :root { --top: 8px; --icon: 36px }
+  :root { --top: 8px }
   #menu { padding-top: 4vh; padding-bottom: 3vh }
   .wordmark { width: min(42vw, 48vh) }
   .masthead .eyebrow { font-size: 10px; margin-top: 6px; gap: 10px }
@@ -295,13 +295,14 @@ kbd {
   #controls { font-size: 11px; gap: 16px; bottom: 6px }
   #hint { bottom: 11% }
   kbd { min-width: 18px; height: 18px; font-size: 11px; padding: 0 3px }
+  .summary { padding: 0 }
   #result { font-size: 54px }
   #final-score { margin: 10px 0 20px }
   .back-link { margin-top: 10px }
   #ability { height: 56px; width: 56px; bottom: 10vh }
 }
 @media (max-width: 900px) and (orientation: portrait), (max-width: 446px) {
-  :root { --top: max(12px, env(safe-area-inset-top)); --icon: 38px; --gutter: 2px }
+  :root { --top: max(12px, env(safe-area-inset-top)); --gutter: 2px }
   #menu { padding: max(22px, env(safe-area-inset-top)) 5vw max(18px, env(safe-area-inset-bottom)); justify-content: flex-start }
   .masthead { width: 100%; margin-top: 0 }
   .wordmark { width: min(51vw, 280px); margin: 0 }
@@ -345,12 +346,16 @@ kbd {
   .stats b { font-size: 21px }
 }
 @media (max-width: 480px) {
-  :root { --space: 10px; --icon: 35px; --gutter: 0px }
+  :root { --space: 10px; --gutter: 0px }
   .stats { gap: 10px }
   .icon svg { width: 20px; height: 20px }
   .hud-left { gap: 0 }
   .actions { gap: 10px }
   .actions .action { padding: 0 17px }
+}
+@media (max-width: 400px) {
+  .stats { left: calc(50% - var(--icon)) }
+  .no-fullscreen .stats { left: calc(50% - var(--icon) / 2) }
 }
 @media (pointer: coarse) {
   .quick { visibility: hidden }

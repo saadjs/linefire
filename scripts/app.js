@@ -284,12 +284,7 @@
   function go(id) {
     Sound.unlock();
     Sound.play("select");
-    const url = location.href.split("#")[0] + (id ? "#" + id : "");
-    if (location.href !== url) {
-      try { history.pushState(null, "", url); }
-      catch { location.hash = id; }
-    }
-    start(id);
+    navigateMode(id, start);
   }
 
   function setTouch(value) {
